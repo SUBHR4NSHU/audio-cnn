@@ -1,6 +1,11 @@
 pandas
 torchaudio
+torchcodec
 torch
 tqdm
 numpy
 tensorboard
+pydantic
+fastapi
+librosa
+soundfile
