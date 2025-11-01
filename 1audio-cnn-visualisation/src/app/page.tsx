@@ -142,7 +142,7 @@ export default function HomePage() {
           ),
         );
 
-        const response = await fetch("https://subhranshumohanty127--audio-cnn-inference-audioclassifie-14b978.modal.run", {
+        const response = await fetch("Your_Modal_app_URL", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ audio_data: base64String }),
