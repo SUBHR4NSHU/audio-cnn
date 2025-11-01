@@ -17,7 +17,7 @@ class ResidualBlock(nn.Module):
         if self.use_shortcut:
             self.shortcut = nn.Sequential(
                 nn.Conv2d(in_channels, out_channels, 1, stride=stride, bias=False), nn.BatchNorm2d(out_channels))
-            
+
     def forward(self, x, fmap_dict=None, prefix=""):
         out = self.conv1(x)
         out = self.bn1(out)
@@ -35,8 +35,8 @@ class ResidualBlock(nn.Module):
             fmap_dict[f"{prefix}.relu"] = out
 
         return out
-    
-    
+
+
 class AudioCNN(nn.Module):
     def __init__(self, num_classes=50):
         super().__init__()
@@ -53,7 +53,7 @@ class AudioCNN(nn.Module):
         self.avgpool = nn.AdaptiveAvgPool2d((1, 1))
         self.dropout = nn.Dropout(0.5)
         self.fc = nn.Linear(512, num_classes)
-        
+
     def forward(self, x, return_feature_maps=False):
         if not return_feature_maps:
             x = self.conv1(x)
